@@ -303,3 +303,13 @@ def test_radar_static_page_keeps_lab_pwa_icons(tmp_path):
     assert Path("docs/icons/favicon.ico").is_file()
     assert Path("docs/icons/icon-192.png").is_file()
     assert Path("docs/icons/icon-512.png").is_file()
+
+
+def test_digest_excludes_non_https_items(tmp_path):
+    """受け手 (QAIZ / OneQuest1on) は https 以外を捨てる。digest の枠を http の項目で埋めない。"""
+    radar, _ = run_small(tmp_path)
+    plain = dict(radar["items"][0], id="plainhttp00000000", url="http://link.aps.org/doi/10.1103/x", score=10 ** 6)
+    digest = engine.build_digest(small_config(), dict(radar, items=[plain] + radar["items"]))
+    assert digest["items"]
+    assert all(i["url"].startswith("https://") for i in digest["items"])
+    assert "plainhttp00000000" not in [i["id"] for i in digest["items"]]

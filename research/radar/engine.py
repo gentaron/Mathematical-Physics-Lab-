@@ -898,7 +898,9 @@ def canonical_json(value: object) -> bytes:
 def build_digest(config: dict, radar: dict) -> dict:
     """Top-ranked items only, trimmed and hashed. Never carries scores as floats."""
     min_score = limit(config, "min_score")
-    chosen = [i for i in radar["items"] if i["score"] >= min_score][:DIGEST_ITEMS]
+    # 受け手 (QAIZ / OneQuest1on) は https 以外の URL を捨てる。digest の枠を http の項目で埋めない
+    chosen = [i for i in radar["items"]
+              if i["score"] >= min_score and str(i.get("url", "")).startswith("https://")][:DIGEST_ITEMS]
     items = [{
         "id": i["id"],
         "title": i["title"][:DIGEST_TITLE_MAX],
