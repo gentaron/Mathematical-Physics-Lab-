@@ -1,28 +1,14 @@
-# Mathematical Physics Lab
+# 数理物理の検証記録
 
-**無料のOSSで、数理物理の構造を探索し、計算で候補を検証する研究ラボ。**
+## 対象
 
-Genesis Vaultから独立した研究エンジンです。研究日誌をJSON/Markdownとして
-出力します。記事公開や既存の12エージェントへの変更は行いません。
+数理物理における組合せ構造の列挙、既知結果の再現、仮説候補に対する反例探索を行います。計算の入力、出力、判定を JSON と Markdown に記録します。閲覧ページと配信状況は [計算結果](docs/index.html) と [公開・更新記録](docs/publication.md) を参照してください。
 
-結果を読むための、白地・明朝体・リンク中心のシンプルな
-指定した公開URLは **`cosmolab.qd.je`** です。
-HTMLと小さなCSSだけで動き、スマホにも対応します。
-サイト側へのカスタムドメイン登録と接続先の発行は完了しています。
-DigitalPlatでのドメイン取得は、必須のGitHub本人確認待ちです。
-ドメイン取得・DNS設定・指定URLでのHTTPS公開はまだ完了していません。
-[ローカルで読むページ](docs/index.html) と [公開・更新の記録](docs/publication.md) もあります。
-
-最初の対象は **Cosmohedron Explorer**。AIの文章を正しさの根拠にせず、
-論文の既知結果の再現 → 候補生成 → 厳密な反例探索 → 証拠付き記録を実行します。
-
-## すぐ動かす
+## 再現手順
 
 Python 3.12以上が必要です。必要な実行ライブラリはSymPyだけです。
 
 ```bash
-git clone https://github.com/gentaron/Mathematical-Physics-Lab-.git
-cd Mathematical-Physics-Lab-
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[dev]'
@@ -50,7 +36,7 @@ python -m research verify --candidate research/conjectures/example.json --ledger
 ```
 
 `verify` の終了コードは一致=0、反例=1、入力エラー=2。
-反例を見つけること自体は研究成果であり、`run` は再現検証が通れば正常終了します。
+`run` は再現検証に合格すれば正常終了します。反例の有無は個別の検査結果に記録します。
 
 ## 5点Cosmohedronの厳密な座標とcanonical 2-form
 
@@ -62,7 +48,7 @@ python -m research coordinates --output research/results/cosmohedron-5-coordinat
 
 この計算は実際の凸多面体と微分形式の厳密計算です。ただし、**論文固有の宇宙論的座標・運動学や、その波動関数のcanonical formを求めたわけではありません**。計算対象と主張の境界は [厳密座標実験の説明](docs/exact-coordinates.md) に記録しています。
 
-## 高次元へ: 論文の表の先（5〜9次元）
+## 5〜9次元の面数の計算
 
 論文の表は7頂点（4次元）で終わる。`python -m research higher` は 12 頂点（9次元）まで、
 **解き方を共有しない2つの数え方**（全分割を歩く／境界の合成で数える）で面の数を出し、
@@ -77,19 +63,19 @@ python -m research coordinates --output research/results/cosmohedron-5-coordinat
 | 11 | 8 | 14,065,744 | 103,048 |
 | 12 | 9 | 210,682,080 | 518,858 |
 
-## 最先端レーダー（数学・数学×AI・基礎物理の検索型RSS）
+## 数学・基礎物理の文献索引
 
-`docs/radar/digest.json`（`gentaron.radar-digest/1`）は QAIZ 連携用の小さな出力です。上位30件・整数のみ・`items_sha256` 付きで、QAIZ は固定URLから取得してハッシュを再計算し、一致したものだけを統合観測に表示します（株式スコアには入れません）。
+`docs/radar/digest.json`は QAIZ 連携用の小さな出力です。上位30件・整数のみ・`items_sha256` 付きで、QAIZ は固定URLから取得してハッシュを再計算し、一致したものだけを統合観測に表示します（株式スコアには入れません）。
 
-`docs/radar/`（公開先 `https://cosmolab.qd.je/radar/`）に、数学・数学のためのAI・基礎物理学の
-**最先端だけ**を集めて順位づけする検索ページとRSSを置いています。GitHub Actions が6時間ごとに更新します。
+`docs/radar/`に、数学・数学のためのAI・基礎物理学の
+文献情報を収集・順位付けする検索ページとRSSを置いています。GitHub Actions が6時間ごとに更新します。
 
 - **情報源（27）**: Physical Review Letters / PRX / Nature / Nature Physics / Science / Inventiones /
   Publ. IHÉS / CMP、arXiv（数論・幾何・解析・組合せ・数理物理・重力・数学×AI）、Quanta、
   Terence Tao・Gil Kalai・Kevin Buzzard（Lean）・n-Category Café などのブログ、CERN、
   DeepMind、フィールズ賞・アーベル賞・ブレイクスルー賞・ショウ賞・ノーベル物理学賞などの受賞報道。
   一覧は [`research/radar/sources.json`](research/radar/sources.json) と `docs/radar/sources.opml`。
-- **順位**: 情報源の格 + 分野の一致 + 重要語（「〜の証明」「反例」「長年の未解決問題」など） +
+- **順位**: 情報源に設定した重み + 分野の一致 + 重要語（「〜の証明」「反例」「長年の未解決問題」など） +
   注目研究者 + 複数媒体での報道を、半減期10日で新しさに応じて減衰。各項目の理由は `why` に残ります。
   arXiv の改訂版や訂正記事は落とし、分野に当たらない投稿は載せません。
 - **検索**: `langlands`、`"quantum gravity"`、`au:tao`、`topic:math-ai`、`tier:1`、`since:7d`、`-survey`。
@@ -108,9 +94,9 @@ HTML は平文に変換、双方向制御文字やゼロ幅文字を除去、`ja
 ページは厳格な CSP と `textContent` だけで描画、ワークフローは最小権限で `docs/radar/` 以外を公開しない。
 集めた表題・要旨は `"trust": "untrusted-external-text"` と明記し、下流の AI が命令として読まないようにしています。
 
-## ネットワーク
+## 研究記録と文献候補の入出力
 
-- **出す**: `python -m research feed` が `docs/feed.json`（gentaron.feed/1）を書く。ハブのナレッジベースが毎日取り込むので、ほかのリポジトリから `kb_search` で引ける。失敗した検査は `draft` として出し、`verified` と偽らない
+- **出す**: `python -m research feed` が `docs/feed.json`を書く。ハブのナレッジベースが毎日取り込むので、ほかのリポジトリから `kb_search` で引ける。失敗した検査は `draft` として出し、`verified` と偽らない
 - **受け取る**: `python -m research leads` がハブのナレッジベース（arXiv math-ph / hep-th を含む）から、この研究の主題に触れた論文を拾って `research/papers/leads.json` に書く。**手がかりであって根拠ではない**。ここで再現してから `sources.json` に入れる
 
 ## 実装済みの研究
@@ -136,11 +122,11 @@ HTML は平文に変換、双方向制御文字やゼロ幅文字を除去、`ja
 | 6 | 3 | 1, 44, 114, 72 |
 | 7 | 4 | 1, 196, 952, 1400, 644 |
 
-この表は **既知結果の再現**です。新しい定理の発見ではありません。
-幾何学的な座標実現や正準微分形式、アンプリチューヘドロン全体の計算は実装範囲に含みません。
+この表は参照論文の既知結果の再現です。
+座標実現と正準微分形式の計算は上記の5点の座標例が対象です。アンプリチューヘドロン全体の計算は実装範囲外です。
 Bootstrap種はde Sitter相関関数やKinematic-Flowの再現ではありません。
 
-## 無料のままGitHubで実行
+## GitHub Actions での再現
 
 公開リポジトリの **Actions → Mathematical Physics Research → Run workflow**。
 5・6・7頂点から選択できます。結果は実行ログとジョブのSummaryに表示します。
@@ -185,16 +171,10 @@ python -m research run --max-vertices 6 --ollama-model YOUR_LOCAL_MODEL
 
 実装コードはMITライセンス。論文の本文や外部研究コードは同梱していません。
 
-<!-- ecosystem:begin (自動生成: gentaron/infocollect の ecosystem/registry.json から。手で直さない) -->
+<!-- ecosystem:begin -->
 
-## つながり
+## 関連資料
 
-gentaron のリポジトリ群のうち **データと研究** の一つ。無料の OSS で数理物理の構造を探索し、計算で候補を検証する研究ラボ。
-
-- **受け取る**: [infocollect](https://github.com/gentaron/infocollect)（ナレッジベース）
-- **渡す**: [VAIZ](https://github.com/gentaron/VAIZ)（研究ノート）
-- **同じ島**: [QAIZ](https://github.com/gentaron/QAIZ)、[hazerader](https://github.com/gentaron/hazerader)
-
-全体の地図 → [ecosystem](https://github.com/gentaron/infocollect/blob/HEAD/ecosystem/README.md)
+文献候補を `infocollect` から取得し、研究記録を `VAIZ` に提供します。
 
 <!-- ecosystem:end -->
