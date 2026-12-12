@@ -178,3 +178,14 @@ python -m research run --max-vertices 6 --ollama-model YOUR_LOCAL_MODEL
 文献候補を `infocollect` から取得し、研究記録を `VAIZ` に提供します。
 
 <!-- ecosystem:end -->
+
+
+### Hyperfleet無料研究監査（記録の改ざん検出）
+
+研究台帳のレコード単位ハッシュ、状態、記録時刻、コード指紋を**オフライン**で再照合します。
+
+```bash
+python -m research.ledger_audit_cli research/results/<run-id>/ledger
+```
+
+これは数学的証明、論文の新規性、外部データの真正性を保証するものではありません。実行時に有料APIやモデルを呼び出さず、研究ラボ自身のCIで検査します。OpenCodeの司令塔には研究コードを置きません。
